@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Vehicle Safety Monitor</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#eee; text-align:center; }
+    .box { width: 860px; margin: 20px auto; background:#1c1c1c; padding: 16px; border-radius: 12px; }
+    img { width: 820px; border-radius: 8px; border: 2px solid #333; }
+    .status { margin-top: 12px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Vehicle Child Safety System (Live)</h2>
+    <img src="/video_feed" />
+    <div class="status" id="status">Loading sensor status...</div>
+  </div>
+
+  <script>
+    async function pollStatus(){
+      const r = await fetch("/status");
+      const d = await r.json();
+      document.getElementById("status").innerText =
+        `Human: ${d.human_detected} | PIR: ${d.motion} | Temp: ${d.temperature}°C | Gas: ${d.gas_level} | ALERT: ${d.alert_active}`;
+    }
+    setInterval(pollStatus, 2000);
+    pollStatus();
+  </script>
+</body>
+</html>
